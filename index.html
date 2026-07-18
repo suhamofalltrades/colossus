@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Colossus Search Engine</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="main initial-state">
+
+  <!-- Core Search Wrapper -->
+  <div class="search-container">
+    <h1 class="logo">Colossus</h1>
+    <div class="search-box-wrapper">
+      <form id="search-form" autocomplete="off">
+        <input
+          type="search"
+          name="q"
+          id="query-input"
+          placeholder="Search with Colossus Search..."
+          autocomplete="off"
+          class="search-box"
+          required
+        >
+      </form>
+    </div>
+  </div>
+
+  <!-- Navigation Tabs -->
+  <div class="tabs-wrapper hidden">
+    <button class="tab-btn active" data-tab="web">Web Results</button>
+    <button class="tab-btn" data-tab="images">Images</button>
+  </div>
+
+  <!-- Content Container -->
+  <main class="content-wrapper hidden">
+    <!-- Web Section -->
+    <section id="web-section" class="tab-content active">
+      <!-- AI Answer Component -->
+      <div id="ai-answer-box" class="ai-box hidden">
+        <div class="ai-header">Quick Summary</div>
+        <div class="ai-body skeleton-text" id="ai-text">
+          <span class="pulse-line"></span>
+          <span class="pulse-line short"></span>
+        </div>
+      </div>
+      <!-- Web Search Results Grid -->
+      <div id="web-results" class="results-list"></div>
+    </section>
+
+    <!-- Images Section -->
+    <section id="images-section" class="tab-content">
+      <div id="images-results" class="image-grid"></div>
+    </section>
+  </main>
+
+  <!-- Image Detail Lightbox Modal -->
+  <div id="image-modal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <button class="modal-close" aria-label="Close modal">&times;</button>
+      <div class="modal-view-panel">
+        <img id="modal-img" src="" alt="Active detail representation">
+        <div class="modal-info">
+          <h2 id="modal-title"></h2>
+          <p id="modal-desc"></p>
+          <a id="modal-link" href="" target="_blank" rel="noopener">Visit Website</a>
+        </div>
+      </div>
+      <div class="modal-similar-section">
+        <h3>Similar Images</h3>
+        <div id="modal-similar-grid" class="image-grid"></div>
+        <button id="modal-see-more-btn" class="see-more-btn">See More Web Images</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Standard Professional Footer -->
+  <footer>
+    <span class="footer-left">Suham Dutta</span>
+    <span class="footer-right">2026</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
